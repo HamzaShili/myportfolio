@@ -1,0 +1,68 @@
+import { ArticleLayout } from '@/components/ArticleLayout'
+
+export const article = {
+  author: 'Hamza Shili',
+  date: '2026-05-15',
+  title: 'Architecting Secure Multi-Tenant Authentication via Keycloak in Next.js',
+  description:
+    'Implementing isolated SSO across multi-tenant systems comes with distinct challenges. Here is how to configure a robust Next.js authentication layer tailored for B2B SaaS applications adhering to OWASP rules.',
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+}
+
+export default (props) => <ArticleLayout article={article} {...props} />
+
+When architecting a high-performance enterprise ecosystem, relying on standard single-tenant sessions will not cut it. Enterprise B2B clients demand complete data isolation, token-based security, and lightning-fast tenant-switching mechanisms without compromising identity integrity.
+
+During my development cycles on large-scale SaaS environments, I centralized authentication wrappers around OpenID Connect (OIDC) providers like **Keycloak**. The core architectural challenge is mapping Keycloak’s realm/client architecture into a dynamic Next.js runtime that intercepts sessions instantly.
+
+Here is a resilient middleware configuration engineered for the Next.js Edge runtime to intercept and validate sessions dynamically:
+
+```typescript
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
+import { verifyToken } from '@/lib/auth/crypto'
+
+export async function middleware(request: NextRequest) {
+  const token = request.cookies.get('tenant-session-token')?.value
+  // Extract tenant context safely from hostname or routing subpath
+  const host = request.headers.get('host')
+  const currentTenant = host?.split('.')[0] 
+
+  if (!token) {
+    return NextResponse.redirect(new URL('/login', request.url))
+  }
+
+  try {
+    const payload = await verifyToken(token)
+    
+    // Strict multi-tenant cross-referencing to completely block OWASP BOLA attacks
+    if (payload.tenantId !== currentTenant) {
+      return new NextResponse('Unauthorized Tenant Cross-Access Detected', { 
+        status: 403,
+        headers: { 'x-audit-reason': 'BOLA_PREVENTION_TRIGGER' }
+      })
+    }
+
+    // Inject sanitized tenant contexts safely into downstream request headers
+    const requestHeaders = new Headers(request.headers)
+    requestHeaders.set('x-sanitized-tenant-id', payload.tenantId)
+    requestHeaders.set('x-user-roles', JSON.stringify(payload.roles))
+
+    return NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    })
+  } catch (error) {
+    // Gracefully handle token expiration or signature mismatches
+    return NextResponse.redirect(new URL('/login?reason=session_expired', request.url))
+  }
+}
+
+export const config = {
+  matcher: ['/api/dashboard/:path*', '/dashboard/:path*'],
+}

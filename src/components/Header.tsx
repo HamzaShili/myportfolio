@@ -1,17 +1,17 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useTheme } from 'next-themes'
 import {
   Popover,
-  PopoverButton,
   PopoverBackdrop,
+  PopoverButton,
   PopoverPanel,
 } from '@headlessui/react'
 import clsx from 'clsx'
+import { useTheme } from 'next-themes'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
 
 import { Container } from '@/components/Container'
 import avatarImage from '@/images/avatar.jpeg'
@@ -125,6 +125,7 @@ function MobileNavigation(
             <MobileNavItem href="/articles">Articles</MobileNavItem>
             <MobileNavItem href="/projects">Projects</MobileNavItem>
             <MobileNavItem href="/uses">Uses</MobileNavItem>
+            <MobileNavItem href="/resume">Resume</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -169,6 +170,7 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
         <NavItem href="/articles">Articles</NavItem>
         <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/uses">Uses</NavItem>
+        <NavItem href="/resume">Resume</NavItem>
       </ul>
     </nav>
   )
@@ -180,7 +182,6 @@ function ThemeToggle() {
   let [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 
@@ -355,8 +356,9 @@ export function Header() {
 
   return (
     <>
+      {/* added print:hidden here */}
       <header
-        className="pointer-events-none relative z-50 flex flex-none flex-col"
+        className="pointer-events-none relative z-50 flex flex-none flex-col print:hidden"
         style={{
           height: 'var(--header-height)',
           marginBottom: 'var(--header-mb)',
@@ -438,7 +440,7 @@ export function Header() {
       </header>
       {isHomePage && (
         <div
-          className="flex-none"
+          className="flex-none print:hidden"
           style={{ height: 'var(--content-offset)' }}
         />
       )}

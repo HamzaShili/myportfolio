@@ -49,7 +49,7 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'I’m Hamza Shili. Principal SaaS Architect and AI Engineer bridging the gap between high-scale systems, multi-tenancy, and local intelligent pipelines.',
+    'I’m Hamza Shili. AI-Driven Solution Architect and Technical Leader bridging the gap between high-scale systems, multi-tenancy, and local intelligent pipelines.',
 }
 
 export default function About() {
@@ -78,13 +78,13 @@ export default function About() {
               As a former startup co-founder and CTO based in Tunisia, I learned early on that great software isn’t just about writing code—it’s about structural ownership, robust data modeling, and strategic execution. I specialize in designing rock-solid multi-tenant database isolations, secure session architectures (using modern stacks like Better-Auth or Keycloak), and scalable APIs that systematically eliminate technical debt.
             </p>
             <p>
-              Currently, my work focuses on designing next-generation architectures like **ScanOps**, a heavy industrial SaaS mapping physical workflows into complex web layers. I am also deeply invested in the local AI ecosystem, building production-grade **asynchronous AI pipelines** using FastAPI and CrewAI to orchestrate multi-agent tactical execution, powered by custom PostgreSQL semantic layers and local LLMs (Llama 3 via Ollama) for absolute data privacy.
+              Currently, my work focuses on intelligent product development—taking complex business logic from initial idea to robust, production-grade deployment. This includes designing architectures like **ScanOps**, a heavy industrial SaaS mapping physical workflows into complex web layers. I am also deeply invested in the local AI ecosystem, building production-grade **asynchronous AI pipelines** using FastAPI and CrewAI to orchestrate multi-agent tactical execution, powered by custom PostgreSQL semantic layers and local LLMs (Llama 3 via Ollama) for absolute data privacy.
             </p>
             <p>
               At the intersection of code and infrastructure, I still leverage my electrical roots. Through green tech research, I actively model software solutions for smart-charging EV fleets, Virtual Power Plant (VPP) systems, and native compliance with international standards like OCPP.
             </p>
             <p>
-              Today, I operate as a Principal SaaS Architect and Tech Collaborator, helping teams build ultra-reliable web and mobile applications using Next.js, NestJS, React Native, and Python. Whether I'm designing an enterprise framework from scratch or leading agile engineering squads, my ultimate focus is architectural excellence in every single commit.
+              Today, I operate as an AI-Driven Solution Architect and Technical Leader, helping teams build ultra-reliable web and mobile applications using Next.js, NestJS, React Native, and Python. Whether I'm designing an enterprise framework from scratch or leading agile engineering squads, my ultimate focus is architectural excellence in every single commit.
             </p>
           </div>
         </div>

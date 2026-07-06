@@ -1,6 +1,6 @@
+import clsx from 'clsx'
 import Image, { type ImageProps } from 'next/image'
 import Link from 'next/link'
-import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
@@ -10,10 +10,10 @@ import {
   LinkedInIcon,
 } from '@/components/SocialIcons'
 
-import logoNeoPunic from '@/images/logos/neopunic.svg'
-import logoSiFAST from '@/images/logos/sifast.svg'
 import logoDevMastery from '@/images/logos/devmastery.svg'
 import logoFreelance from '@/images/logos/freelance.svg'
+import logoNeoPunic from '@/images/logos/neopunic.svg'
+import logoSiFAST from '@/images/logos/sifast.svg'
 
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
@@ -132,8 +132,8 @@ function Resume() {
   let resume: Array<Role> = [
     {
       company: 'Freelance / Independent',
-      title: 'Principal SaaS Architect & AI Engineer',
-      logo: logoFreelance, // Assure-toi d'importer le bon logo ou de le garder
+      title: 'SaaS Architect & Lead AI Engineer',
+      logo: logoFreelance,
       start: '2026',
       end: 'Present',
     },
@@ -146,7 +146,7 @@ function Resume() {
     },
     {
       company: 'SiFAST',
-      title: 'Principal Full-Stack Engineer',
+      title: 'Lead Full-Stack Engineer',
       logo: logoSiFAST,
       start: '2022',
       end: '2025',
@@ -211,12 +211,12 @@ export default async function Home() {
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Principal SaaS Architect, AI Engineer, and Cross-Platform Technical Leader.
+            AI-Driven Solution Architect, Technical Product Leader, and Full-Stack Engineer.
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            I’m Hamza, a Principal SaaS Architect, AI Engineer, and former startup co-founder & CTO based in Tunis, Tunisia.
-            I specialize in engineering high-performance B2B SaaS frameworks, strict multi-tenant database isolations,
-            and asynchronous local multi-agent AI pipelines built with Next.js, NestJS, and FastAPI.
+            I’m Hamza, an AI-Driven Solution Architect, technical product leader, and former startup co-founder & CTO based in Tunis, Tunisia.
+            I specialize in intelligent product development—taking complex business logic from initial idea to robust, production-grade deployment.
+            My expertise spans high-performance B2B SaaS frameworks, strict multi-tenant schema isolation, and data-private, asynchronous local multi-agent AI pipelines built with Next.js, NestJS, and FastAPI.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink href="https://github.com/HamzaShili" aria-label="Follow on GitHub" icon={GitHubIcon} target="_blank" />

@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   title: {
     template: '%s - Hamza Shili',
     default:
-      'Hamza Shili - Senior Fullstack Developer & SaaS Architect',
+      'Hamza Shili - AI-Driven Solution Architect & Technical Leader',
   },
   description:
-    'I’m Hamza, a Senior Fullstack Developer and software architect based in Sfax, Tunisia. I specialize in engineering high-performance B2B SaaS platforms, complex multi-tenant backend systems, and clean API architectures.',
+    'I’m Hamza, an AI-Driven Solution Architect, Technical Leader, and former CTO. I specialize in engineering high-performance B2B SaaS platforms, secure multi-tenant architectures, and production-grade intelligent AI products.',
   alternates: {
     types: {
       'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,

@@ -36,55 +36,53 @@ function Tool({
 
 export const metadata = {
   title: 'Uses & Engineering Stack',
-  description: 'The hardware, environments, and specialized tools I rely on to architect scalable SaaS and AI platforms.',
+  description:
+    'The hardware, development environments, and tools I rely on daily to build and ship scalable multi-tenant SaaS platforms.',
 }
 
 export default function Uses() {
   return (
     <SimpleLayout
-      title="Hardware, engineering environments, and core tools I rely on."
-      intro="Whether I am isolating complex multi-tenant database schemas, orchestrating local multi-agent AI pipelines, or fine-tuning real-time data streaming layers, a reliable, low-latency setup is non-negotiable. Here is the exact tech ecosystem I use daily."
+      title="Hardware, development environments, and core tools I rely on."
+      intro="Whether I am isolating multi-tenant PostgreSQL schemas, building Next.js merchant dashboards, or debugging NestJS APIs and Redis queues, a fast, reliable local setup makes a real difference. Here is the stack I use daily."
     >
       <div className="space-y-20">
         <ToolsSection title="Workstation">
           <Tool title="16” MacBook Pro (Apple Silicon M-Series, Unified RAM)">
-            The ultimate baseline for high-scale local architecture. Spinning up multiple multi-tenant microservices, running Redis pub/sub instances, and executing local Llama 3 weights simultaneously requires heavy, low-latency hardware. Apple Silicon handles it beautifully.
+            My daily driver for full-stack SaaS development. Spinning up containerized Next.js apps, NestJS services, PostgreSQL, and Redis instances simultaneously runs smoothly and quietly with zero friction.
           </Tool>
           <Tool title="Dual 4K Displays & Ergonomic Setup">
-            When you are tracking heavy asynchronous API logs on one monitor, engineering NestJS or FastAPI controllers in the center, and monitoring reactive mobile/web client states on the side, screen real estate translates directly into an architectural asset.
+            Tracking API logs on one screen, writing TypeScript and NestJS controllers in the center, and inspecting Next.js UI states on the side speeds up debugging and code reviews.
           </Tool>
         </ToolsSection>
 
-        <ToolsSection title="Core Engineering & AI Stack">
+        <ToolsSection title="Core Engineering Stack">
           <Tool title="Cursor AI & VS Code">
-            My primary IDE environment. I pair Cursor with strict manual design patterns to rapidly scaffold Prisma schemas, write TypeScript types, and accelerate boilerplate code generation while keeping absolute control over clean code standards.
-          </Tool>
-          <Tool title="Ollama & Local LLM Environments">
-            Crucial for developing privacy-first AI pipelines. Running models like Llama 3 locally allows me to test and benchmark multi-agent frameworks (CrewAI) and test custom semantic layers before pushing production inferences to the cloud.
+            My primary IDE setup. I use Cursor alongside strict TypeScript and Clean Code patterns to speed up boilerplate, refactor components, and scaffold database schemas while keeping full control over architecture.
           </Tool>
           <Tool title="Docker Desktop">
-            Indispensable for mirroring complex production environments locally. I use it to containerize microservices, manage isolated databases, and run local caching systems like Redis without creating dependency hell on my main OS.
+            Indispensable for mirroring production environments locally. I use it to containerize services, manage isolated PostgreSQL databases, and run Redis instances consistently across staging and production.
           </Tool>
           <Tool title="TablePlus">
-            A fast, native database client. When verifying Prisma migrations, checking raw SQL execution plans, or auditing strict multi-tenant row-level and schema isolations, TablePlus offers the speed and visual clarity needed.
+            A fast, native database client. Ideal for verifying migrations, checking SQL execution plans, and auditing multi-tenant row-level and schema isolation in PostgreSQL.
           </Tool>
           <Tool title="Bruno / Postman">
-            My go-to tools for building, testing, and documenting clean RESTful APIs. Excellent for validating complex custom headers, token states, and multi-tenant subpath routing rules.
+            My go-to tools for building, testing, and documenting RESTful APIs—especially useful for validating auth tokens, webhooks, and multi-tenant headers.
           </Tool>
         </ToolsSection>
 
         <ToolsSection title="Design & Architecture Mapping">
           <Tool title="Figma & Eraser.io">
-            Figma serves as my canvas for frontend prototyping and mapping out interactive layout strategies. For deep infrastructure architecture, I use whiteboards to visually map microservice dependencies, token-based SSO flows, and multi-tenant schema isolation models.
+            Figma is where I review UI/UX prototypes and component systems. Eraser.io handles architecture diagrams—mapping service boundaries, SSO/RBAC flows, and PostgreSQL tenant schemas.
           </Tool>
         </ToolsSection>
 
         <ToolsSection title="Productivity & Terminal">
           <Tool title="iTerm2 + Oh My Zsh">
-            Where a lot of the execution happens. Highly optimized with automated aliases, multi-pane splits, and Git hooks to navigate between separate frontend and backend repositories smoothly.
+            Optimized with aliases, split panes, and Git workflows for jumping smoothly between frontend, backend, and deployment repositories.
           </Tool>
           <Tool title="Notion">
-            The central nervous system for my development backlogs, technical specifications, and system documentation. If an API specification or architectural rule isn't detailed here, it doesn't exist yet.
+            My workspace for technical specs, sprint backlogs, and API documentation.
           </Tool>
         </ToolsSection>
       </div>

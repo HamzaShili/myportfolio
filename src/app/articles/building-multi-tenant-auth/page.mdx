@@ -5,7 +5,7 @@ export const article = {
   date: '2026-05-15',
   title: 'Architecting Secure Multi-Tenant Authentication via Keycloak in Next.js',
   description:
-    'Implementing isolated SSO across multi-tenant systems comes with distinct challenges. Here is how to configure a robust Next.js authentication layer tailored for B2B SaaS applications adhering to OWASP rules.',
+    'How to isolate B2B merchant and tenant sessions in Next.js with OIDC/Keycloak, prevent OWASP BOLA cross-tenant access, and pass verified context downstream.',
 }
 
 export const metadata = {
@@ -26,11 +26,20 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { verifyToken } from '@/lib/auth/crypto'
 
+function extractTenantSlug(request: NextRequest): string | null {
+  const rawHost = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
+  if (!rawHost) return null
+
+  const hostname = rawHost.split(':')[0].toLowerCase()
+  const parts = hostname.split('.')
+  if (parts.length < 3 || parts[0] === 'www') return null
+
+  return parts[0]
+}
+
 export async function middleware(request: NextRequest) {
   const token = request.cookies.get('tenant-session-token')?.value
-  // Extract tenant context safely from hostname or routing subpath
-  const host = request.headers.get('host')
-  const currentTenant = host?.split('.')[0] 
+  const currentTenant = extractTenantSlug(request)
 
   if (!token) {
     return NextResponse.redirect(new URL('/login', request.url))
@@ -38,16 +47,15 @@ export async function middleware(request: NextRequest) {
 
   try {
     const payload = await verifyToken(token)
-    
-    // Strict multi-tenant cross-referencing to completely block OWASP BOLA attacks
-    if (payload.tenantId !== currentTenant) {
-      return new NextResponse('Unauthorized Tenant Cross-Access Detected', { 
+
+    // Block cross-tenant access (OWASP BOLA) when a subdomain tenant is present
+    if (currentTenant && payload.tenantId !== currentTenant) {
+      return new NextResponse('Unauthorized Tenant Cross-Access Detected', {
         status: 403,
-        headers: { 'x-audit-reason': 'BOLA_PREVENTION_TRIGGER' }
+        headers: { 'x-audit-reason': 'BOLA_PREVENTION_TRIGGER' },
       })
     }
 
-    // Inject sanitized tenant contexts safely into downstream request headers
     const requestHeaders = new Headers(request.headers)
     requestHeaders.set('x-sanitized-tenant-id', payload.tenantId)
     requestHeaders.set('x-user-roles', JSON.stringify(payload.roles))
@@ -57,8 +65,7 @@ export async function middleware(request: NextRequest) {
         headers: requestHeaders,
       },
     })
-  } catch (error) {
-    // Gracefully handle token expiration or signature mismatches
+  } catch {
     return NextResponse.redirect(new URL('/login?reason=session_expired', request.url))
   }
 }

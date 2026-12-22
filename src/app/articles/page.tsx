@@ -25,7 +25,8 @@ function Article({ article }: { article: ArticleWithSlug }) {
 
 export const metadata: Metadata = {
   title: 'Articles & Technical Writing',
-  description: 'Deep dives into multi-tenant SaaS architecture, local AI orchestration, frontend optimizations, and green-tech integrations.'
+  description:
+    'Technical notes on multi-tenant SaaS architecture, PostgreSQL isolation, Next.js/NestJS APIs, and frontend performance.',
 }
 
 export default async function ArticlesIndex() {
@@ -34,7 +35,7 @@ export default async function ArticlesIndex() {
   return (
     <SimpleLayout
       title="Writing on SaaS Architecture, Frontend Performance, and Engineering Leadership."
-      intro="My technical insights and long-form thoughts on orchestrating local multi-agent AI pipelines, isolating multi-tenant schemas, and optimizing cross-platform Next.js and React Native ecosystems."
+      intro="Practical notes on multi-tenant authentication, PostgreSQL data isolation, REST API design, and optimizing Next.js and React applications for production."
     >
       <div className="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
         <div className="flex max-w-3xl flex-col space-y-16">

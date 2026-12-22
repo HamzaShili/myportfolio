@@ -49,7 +49,7 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'I’m Hamza Shili. AI-Driven Solution Architect and Technical Leader bridging the gap between high-scale systems, multi-tenancy, and local intelligent pipelines.',
+    'I’m Hamza Shili, a Senior Full-Stack SaaS Engineer building multi-tenant B2B platforms, merchant dashboards, and scalable APIs with Next.js, NestJS, TypeScript, PostgreSQL, and Redis.',
 }
 
 export default function About() {
@@ -68,23 +68,23 @@ export default function About() {
         </div>
         <div className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            I’m Hamza Shili. I bridge the gap between heavy software architecture, secure multi-tenancy, and local AI orchestration.
+            I’m Hamza Shili. I build scalable multi-tenant SaaS platforms and modern web applications.
           </h1>
           <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
             <p>
-              My journey started with an engineering degree in Electrical Engineering, where I developed a rigorous problem-solving mindset. However, my passion for building at scale quickly led me to core software engineering, where I have spent years architecting high-performance B2B SaaS platforms, complex multi-tenant backends, and decoupled client-server ecosystems.
+              My journey started with an engineering degree from ENIS, where I built a rigorous, systems-first problem-solving mindset. My focus quickly centered on full-stack software engineering—architecting production B2B SaaS platforms, clean merchant back-offices, and resilient client-server ecosystems.
             </p>
             <p>
-              As a former startup co-founder and CTO based in Tunisia, I learned early on that great software isn’t just about writing code—it’s about structural ownership, robust data modeling, and strategic execution. I specialize in designing rock-solid multi-tenant database isolations, secure session architectures (using modern stacks like Better-Auth or Keycloak), and scalable APIs that systematically eliminate technical debt.
+              As a founding engineer and former startup co-founder, I learned early on that great software isn’t just about shipping features—it’s about data integrity, performance, and business impact. I specialize in <strong>strict multi-tenant database isolation in PostgreSQL</strong>, secure authentication and RBAC flows (<strong>Keycloak, OIDC, Better-Auth</strong>), and well-structured <strong>REST/OpenAPI</strong> services built with Node.js, NestJS, and TypeScript.
             </p>
             <p>
-              Currently, my work focuses on intelligent product development—taking complex business logic from initial idea to robust, production-grade deployment. This includes designing architectures like **ScanOps**, a heavy industrial SaaS mapping physical workflows into complex web layers. I am also deeply invested in the local AI ecosystem, building production-grade **asynchronous AI pipelines** using FastAPI and CrewAI to orchestrate multi-agent tactical execution, powered by custom PostgreSQL semantic layers and local LLMs (Llama 3 via Ollama) for absolute data privacy.
+              On the front end, I craft fast, intuitive admin dashboards, customer portals, and user flows using <strong>React, Next.js (App Router), TypeScript, Tailwind CSS, and TanStack Query</strong>. Whether it’s building <strong>NeoPass</strong>—a multi-tenant retail and digital loyalty platform for merchants—or shipping enterprise compliance workflows at SiFAST, I focus on clean architecture and maintainable code that teams can scale with confidence.
             </p>
             <p>
-              At the intersection of code and infrastructure, I still leverage my electrical roots. Through green tech research, I actively model software solutions for smart-charging EV fleets, Virtual Power Plant (VPP) systems, and native compliance with international standards like OCPP.
+              For infrastructure and performance, I rely on <strong>Redis</strong> for caching and real-time state, <strong>Docker</strong> for consistent containerized deployments, and automated CI/CD pipelines to keep releases fast and predictable.
             </p>
             <p>
-              Today, I operate as an AI-Driven Solution Architect and Technical Leader, helping teams build ultra-reliable web and mobile applications using Next.js, NestJS, React Native, and Python. Whether I'm designing an enterprise framework from scratch or leading agile engineering squads, my ultimate focus is architectural excellence in every single commit.
+              Today, I work remotely as a Senior Full-Stack SaaS Engineer with startups and product teams across Europe (FR/EN)—helping them turn complex product requirements into secure, high-performing web platforms.
             </p>
           </div>
         </div>

@@ -9,10 +9,33 @@ export const metadata: Metadata = {
   title: {
     template: '%s - Hamza Shili',
     default:
-      'Hamza Shili - AI-Driven Solution Architect & Technical Leader',
+      'Hamza Shili - Senior Full-Stack SaaS Engineer (Next.js, NestJS, PostgreSQL)',
   },
   description:
-    'I’m Hamza, an AI-Driven Solution Architect, Technical Leader, and former CTO. I specialize in engineering high-performance B2B SaaS platforms, secure multi-tenant architectures, and production-grade intelligent AI products.',
+    'I’m Hamza, a Senior Full-Stack SaaS Engineer specializing in multi-tenant B2B platforms, merchant dashboards, and scalable APIs built with React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Redis, and Docker.',
+  keywords: [
+    'Full-Stack SaaS Engineer',
+    'Senior Full-Stack Developer',
+    'Next.js',
+    'React.js',
+    'TypeScript',
+    'Node.js',
+    'NestJS',
+    'PostgreSQL',
+    'Redis',
+    'Docker',
+    'Multi-Tenant Architecture',
+    'E-Commerce SaaS',
+    'Freelance Remote',
+  ],
+  openGraph: {
+    title: 'Hamza Shili - Senior Full-Stack SaaS Engineer',
+    description:
+      'Building multi-tenant B2B SaaS platforms, merchant back-offices, and scalable APIs with Next.js, NestJS, TypeScript, PostgreSQL & Redis.',
+    url: process.env.NEXT_PUBLIC_SITE_URL,
+    siteName: 'Hamza Shili',
+    type: 'website',
+  },
   alternates: {
     types: {
       'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,

@@ -11,12 +11,13 @@ export async function GET(req: Request) {
 
   let author = {
     name: 'Hamza Shili',
-    email: 'hamzashili5@gmail.com', // À remplacer par ton email pro si besoin
+    email: 'hamzashili.pro@gmail.com',
   }
 
   let feed = new Feed({
-    title: `${author.name} | SaaS Architect & Fullstack Developer`,
-    description: 'Articles and insights on building scalable B2B SaaS platforms, multi-tenant architectures, and software engineering.',
+    title: `${author.name} | Senior Full-Stack SaaS Engineer`,
+    description:
+      'Technical notes on multi-tenant SaaS architecture, PostgreSQL isolation, Next.js/NestJS APIs, and frontend performance.',
     author,
     id: siteUrl,
     link: siteUrl,

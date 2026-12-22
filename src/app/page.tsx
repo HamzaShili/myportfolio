@@ -15,11 +15,11 @@ import logoFreelance from '@/images/logos/freelance.svg'
 import logoNeoPunic from '@/images/logos/neopunic.svg'
 import logoSiFAST from '@/images/logos/sifast.svg'
 
-import image1 from '@/images/photos/image-1.jpg'
-import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
-import image5 from '@/images/photos/image-5.jpg'
+import image1 from '@/images/photos/image-1.avif'
+import image2 from '@/images/photos/image-2.avif'
+import image3 from '@/images/photos/image-3.avif'
+import image4 from '@/images/photos/image-4.avif'
+import image5 from '@/images/photos/image-5.avif'
 
 import { type ArticleWithSlug, getAllArticles } from '@/lib/articles'
 import { formatDate } from '@/lib/formatDate'
@@ -132,14 +132,14 @@ function Resume() {
   let resume: Array<Role> = [
     {
       company: 'Freelance / Independent',
-      title: 'SaaS Architect & Lead AI Engineer',
+      title: 'Senior Full-Stack SaaS Engineer',
       logo: logoFreelance,
       start: '2026',
       end: 'Present',
     },
     {
       company: 'NeoPunic Tech',
-      title: 'Co-founder & CTO',
+      title: 'Co-founder & Founding Full-Stack Engineer',
       logo: logoNeoPunic,
       start: '2025',
       end: '2026',
@@ -211,12 +211,11 @@ export default async function Home() {
       <Container className="mt-9">
         <div className="max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            AI-Driven Solution Architect, Technical Product Leader, and Full-Stack Engineer.
+            Senior Full-Stack SaaS Engineer building scalable B2B &amp; retail platforms.
           </h1>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            I’m Hamza, an AI-Driven Solution Architect, technical product leader, and former startup co-founder & CTO based in Tunis, Tunisia.
-            I specialize in intelligent product development—taking complex business logic from initial idea to robust, production-grade deployment.
-            My expertise spans high-performance B2B SaaS frameworks, strict multi-tenant schema isolation, and data-private, asynchronous local multi-agent AI pipelines built with Next.js, NestJS, and FastAPI.
+            I’m Hamza, a Senior Full-Stack SaaS Engineer based in Tunis, working remotely with teams across Europe (FR/EN).
+            I design and ship production-ready B2B SaaS platforms, merchant back-offices, and scalable REST APIs using React, Next.js, TypeScript, Node.js, NestJS, PostgreSQL, Redis, and Docker—with a strong focus on multi-tenant data isolation, security, and performance.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink href="https://github.com/HamzaShili" aria-label="Follow on GitHub" icon={GitHubIcon} target="_blank" />
